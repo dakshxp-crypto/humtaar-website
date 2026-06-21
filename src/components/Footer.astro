@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import logoIcon from "../assets/images/humtaar_icon.png";
+import YouTube from "../assets/images/Social Icons.svg";
+import Instagram from "../assets/images/Social Icons-1.svg";
+import LinkedIn from "../assets/images/Social Icons-2.svg";
+import Twitter from "../assets/images/Social Icons-3.svg";
+
+const socials = [
+	{ Icon: YouTube, label: "YouTube", href: "#" },
+	{ Icon: Instagram, label: "Instagram", href: "#" },
+	{ Icon: LinkedIn, label: "LinkedIn", href: "#" },
+	{ Icon: Twitter, label: "Twitter", href: "#" },
+];
+---
+
+<footer class="footer">
+	<div class="footer__top">
+		<div class="footer__brand">
+			<a href="/" class="footer__logo" aria-label="Humtaar home">
+				<Image src={logoIcon} alt="" class="footer__icon" />
+				<span class="footer__name">Humtaar</span>
+			</a>
+			<p class="footer__tag">From Chaos to Calm to Connection</p>
+		</div>
+
+		<ul class="footer__socials">
+			{
+				socials.map(({ Icon, label, href }) => (
+					<li>
+						<a href={href} class="footer__social" aria-label={label}>
+							<Icon />
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="footer__legal">
+		<p>Copyright © 2026 Humtaar Pvt Ltd.</p>
+		<p>All rights reserved</p>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		padding: clamp(3rem, 8vh, 6rem) clamp(2rem, 5vw, 6rem);
+		max-width: 1400px;
+		margin: 0 auto;
+	}
+
+	.footer__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 2rem;
+		flex-wrap: wrap;
+	}
+
+	.footer__logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		text-decoration: none;
+	}
+	.footer__icon {
+		width: 40px;
+		height: 40px;
+	}
+	.footer__name {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.75rem;
+		color: var(--color-green);
+	}
+	.footer__tag {
+		font-family: var(--font-body);
+		color: var(--color-green);
+		font-size: 1rem;
+		margin: 0.5rem 0 0;
+	}
+
+	.footer__socials {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.75rem, 1.5vw, 1.25rem);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.footer__social {
+		display: inline-flex;
+	}
+	.footer__social :global(svg) {
+		width: 44px;
+		height: 44px;
+		display: block;
+		transition: transform 0.2s ease;
+	}
+	.footer__social:hover :global(svg) {
+		transform: translateY(-2px);
+	}
+
+	.footer__legal {
+		margin-top: clamp(2.5rem, 6vh, 4rem);
+		font-family: var(--font-body);
+		color: var(--color-ink);
+		font-size: 1rem;
+		line-height: 1.7;
+	}
+	.footer__legal p {
+		margin: 0;
+	}
+
+	@media (max-width: 720px) {
+		.footer__top {
+			flex-direction: column;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.footer__social :global(svg) {
+			transition: none;
+		}
+	}
+</style>

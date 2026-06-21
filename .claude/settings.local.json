@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:4321/src/styles/global.css)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:4321/)",
+      "Bash(echo \"PAGE: $\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:4321/\\)\")",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:4321/fonts/MADEGentle.otf)",
+      "Bash(echo \"FONT: $\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:4321/fonts/MADEGentle.otf\\)\")",
+      "Bash(curl -s http://localhost:4321/)",
+      "Bash(ipconfig getifaddr *)",
+      "Bash(npm run *)",
+      "Bash(sips -g pixelWidth -g pixelHeight src/assets/images/falling_man.png)",
+      "Bash(curl -s -o /dev/null -w 'PAGE: %{http_code}\\\\n' http://localhost:4321/)",
+      "Bash(sips -g pixelWidth -g pixelHeight src/assets/images/mountain.png)"
+    ]
+  }
+}

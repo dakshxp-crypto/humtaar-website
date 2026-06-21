@@ -1,0 +1,143 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "../assets/images/hero_image.png";
+import logoIcon from "../assets/images/humtaar_icon.png";
+---
+
+<section class="hero">
+	<!-- Right-side artwork (full-bleed, full-height) -->
+	<div class="hero__art" aria-hidden="true">
+		<Image src={heroImage} alt="" widths={[768, 1024]} sizes="(max-width: 900px) 60vw, 45vw" loading="eager" />
+	</div>
+
+	<!-- Brand -->
+	<a href="/" class="brand" aria-label="Humtaar home">
+		<Image src={logoIcon} alt="" class="brand__icon" />
+		<span class="brand__name">Humtaar</span>
+	</a>
+
+	<!-- Hero copy -->
+	<div class="hero__content">
+		<h1 class="hero__title">
+			Therapy for the<br /><span class="accent">work of becoming</span>
+		</h1>
+		<p class="hero__sub">
+			Real psychologists. Real conversations. For the moments where you're
+			functioning fine on the outside, but feel quietly stuck on the inside.
+		</p>
+		<a href="#start" class="btn">I Want To Grow</a>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: 100vh;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: clamp(1.5rem, 5vw, 5rem);
+		padding-top: clamp(6rem, 12vh, 9rem);
+		overflow: hidden;
+	}
+
+	/* Artwork pinned to the right, full height, never cropped */
+	.hero__art {
+		position: absolute;
+		inset: 0 0 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		pointer-events: none;
+		z-index: 0;
+	}
+	.hero__art :global(img) {
+		height: 100%;
+		width: auto;
+		max-width: none;
+		object-fit: contain;
+		object-position: right center;
+	}
+
+	/* Brand lockup, top-left */
+	.brand {
+		position: absolute;
+		top: clamp(1.5rem, 4vh, 2.5rem);
+		left: clamp(1.5rem, 5vw, 5rem);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		text-decoration: none;
+		z-index: 2;
+	}
+	.brand__icon {
+		width: 40px;
+		height: 40px;
+	}
+	.brand__name {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.75rem;
+		color: var(--color-green);
+		letter-spacing: 0;
+	}
+
+	/* Copy */
+	.hero__content {
+		position: relative;
+		z-index: 1;
+		max-width: 820px;
+	}
+	.hero__title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		color: var(--color-ink);
+		font-size: clamp(2.75rem, 7vw, 5.5rem);
+		line-height: 1.02;
+		letter-spacing: -0.01em;
+		margin: 0 0 1.5rem;
+	}
+	.hero__title .accent {
+		color: var(--color-green);
+	}
+	.hero__sub {
+		font-family: var(--font-body);
+		color: var(--color-body);
+		font-size: clamp(1rem, 1.4vw, 1.25rem);
+		line-height: 1.55;
+		max-width: 33ch;
+		margin: 0 0 2.5rem;
+	}
+
+	@media (max-width: 720px) {
+		.hero {
+			align-items: center;
+			text-align: center;
+			padding-top: clamp(7rem, 16vh, 10rem);
+		}
+		.brand {
+			left: 50%;
+			transform: translateX(-50%);
+		}
+		.hero__art {
+			inset: 0;
+			justify-content: center;
+			opacity: 0.7;
+		}
+		.hero__art :global(img) {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+		}
+		.hero__content {
+			max-width: 100%;
+		}
+		.hero__sub {
+			max-width: 100%;
+			margin-left: auto;
+			margin-right: auto;
+		}
+	}
+</style>

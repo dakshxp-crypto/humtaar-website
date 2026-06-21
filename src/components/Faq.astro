@@ -1,0 +1,156 @@
+---
+import { Image } from "astro:assets";
+import koiFish from "../assets/images/koi_fish.png";
+
+const faqs = [
+	{
+		q: "Is Humtaar therapy, or something else?",
+		a: "It's therapy, real sessions with a qualified psychologist, conducted over video. The difference is how we frame it. We're built for people who want to grow, not just cope. Our psychologists are trained in modalities that emphasise movement and self-knowledge, not symptom management.",
+	},
+	{
+		q: "Is this for me if I'm not in crisis?",
+		a: "Absolutely. Most of the people we work with are functioning fine on the outside — they just feel quietly stuck. You don't need to be in crisis to deserve a good conversation.",
+	},
+	{
+		q: "How is your matching different?",
+		a: "We match you by hand, not by an algorithm. We read what you tell us and pick the psychologist who fits the way you think and the kind of stuckness you described.",
+	},
+	{
+		q: "What if my first session doesn't feel right?",
+		a: "Tell us. Fit matters more than anything, so if the first match isn't right we'll re-match you with someone new — no awkwardness, no extra cost.",
+	},
+	{
+		q: "Is this a crisis service?",
+		a: "No. Humtaar is not for emergencies. If you're in crisis or thinking about harming yourself, please contact a local emergency line or crisis service right away.",
+	},
+];
+---
+
+<section class="faq">
+	<h2 class="faq__title">
+		Honest<br /><span class="accent">answers</span>
+	</h2>
+	<Image src={koiFish} alt="" class="faq__art" widths={[300, 600]} />
+
+	<div class="faq__list">
+		{
+			faqs.map((item, i) => (
+				<details class="faq__item" open={i === 0}>
+					<summary class="faq__q">
+						<span>{item.q}</span>
+						<svg
+							class="faq__icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<polyline points="9 6 15 12 9 18" />
+						</svg>
+					</summary>
+					<p class="faq__a">{item.a}</p>
+				</details>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.faq {
+		display: grid;
+		grid-template-columns: minmax(280px, 0.8fr) 1.6fr;
+		grid-template-areas:
+			"title list"
+			"art list";
+		column-gap: clamp(2rem, 6vw, 6rem);
+		row-gap: clamp(1.5rem, 4vh, 3rem);
+		align-items: start;
+		padding: clamp(4rem, 10vh, 8rem) clamp(2rem, 5vw, 6rem);
+		max-width: 1400px;
+		margin: 0 auto;
+	}
+
+	.faq__title {
+		grid-area: title;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		color: var(--color-ink);
+		font-size: clamp(2.75rem, 6vw, 5rem);
+		line-height: 1;
+		margin: 0;
+	}
+	.faq__title .accent {
+		color: var(--color-green);
+	}
+	.faq__art {
+		grid-area: art;
+		width: clamp(160px, 18vw, 260px);
+		height: auto;
+	}
+
+	.faq__list {
+		grid-area: list;
+		border-top: 1px solid rgba(0, 0, 0, 0.12);
+	}
+	.faq__item {
+		border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+	}
+	.faq__q {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		cursor: pointer;
+		list-style: none;
+		padding: clamp(1.1rem, 2.5vh, 1.75rem) 0;
+		font-family: var(--font-body);
+		font-weight: 700;
+		color: var(--color-ink);
+		font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+	}
+	.faq__q::-webkit-details-marker {
+		display: none;
+	}
+	.faq__icon {
+		flex: 0 0 auto;
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--color-ink);
+		transition: transform 0.25s ease;
+	}
+	.faq__item[open] .faq__icon {
+		transform: rotate(-90deg);
+	}
+	.faq__a {
+		font-family: var(--font-body);
+		color: var(--color-body);
+		font-size: clamp(1rem, 1.3vw, 1.2rem);
+		line-height: 1.6;
+		margin: 0;
+		padding: 0 0 clamp(1.25rem, 3vh, 2rem);
+		max-width: 70ch;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq__icon {
+			transition: none;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.faq {
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				"title"
+				"list"
+				"art";
+			text-align: center;
+		}
+		.faq__art {
+			margin: 2rem auto 0;
+		}
+	}
+</style>

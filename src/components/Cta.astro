@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import mountain from "../assets/images/mountain.png";
+---
+
+<section class="cta" data-parallax>
+	<div class="cta__bg" data-bg aria-hidden="true">
+		<Image
+			src={mountain}
+			alt=""
+			widths={[1440, 2880, 5760]}
+			sizes="100vw"
+			loading="lazy"
+		/>
+	</div>
+
+	<div class="cta__content" data-content>
+		<h2 class="cta__title">
+			<span class="accent">The first step</span> is often the hardest.
+		</h2>
+		<p class="cta__sub">It's also the only one that matters today.</p>
+		<a href="#start" class="btn">I Want To Grow</a>
+	</div>
+</section>
+
+<style>
+	.cta {
+		position: relative;
+		overflow: hidden;
+		min-height: clamp(440px, 75vh, 680px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: clamp(2rem, 5vw, 5rem);
+	}
+
+	.cta__bg {
+		position: absolute;
+		left: 0;
+		top: -18%;
+		width: 100%;
+		height: 136%;
+		z-index: 0;
+		will-change: transform;
+	}
+	.cta__bg :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.cta__content {
+		position: relative;
+		z-index: 1;
+		max-width: 900px;
+		will-change: transform;
+	}
+	.cta__title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		color: var(--color-ink);
+		font-size: clamp(2.5rem, 6vw, 5rem);
+		line-height: 1.05;
+		margin: 0 0 1rem;
+	}
+	.cta__title .accent {
+		color: var(--color-green);
+	}
+	.cta__sub {
+		font-family: var(--font-body);
+		color: var(--color-body);
+		font-size: clamp(1rem, 1.6vw, 1.35rem);
+		margin: 0 0 clamp(1.75rem, 4vh, 2.75rem);
+	}
+
+	/* Mobile: fill the whole screen edge-to-edge with the scenery */
+	@media (max-width: 720px) {
+		.cta {
+			min-height: 100svh;
+		}
+		.cta__bg :global(img) {
+			transform: scale(1.5);
+			transform-origin: center bottom;
+		}
+	}
+</style>
+
+<script>
+	const section = document.querySelector<HTMLElement>("[data-parallax]");
+	if (section) {
+		const bg = section.querySelector<HTMLElement>("[data-bg]");
+		const content = section.querySelector<HTMLElement>("[data-content]");
+		const reduce = window.matchMedia(
+			"(prefers-reduced-motion: reduce)"
+		).matches;
+
+		let ticking = false;
+		const update = () => {
+			ticking = false;
+			const rect = section.getBoundingClientRect();
+			const vh = window.innerHeight;
+			// progress relative to viewport centre: ~ -0.5 (below) → 0.5 (above)
+			const p = (rect.top + rect.height / 2 - vh / 2) / vh;
+			if (bg) bg.style.transform = `translate3d(0, ${p * 70}px, 0)`;
+			if (content) content.style.transform = `translate3d(0, ${p * -32}px, 0)`;
+		};
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		};
+		if (!reduce) {
+			window.addEventListener("scroll", onScroll, { passive: true });
+			window.addEventListener("resize", update);
+			update();
+		}
+	}
+</script>

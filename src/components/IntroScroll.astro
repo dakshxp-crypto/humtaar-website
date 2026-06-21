@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import Hero from "./Hero.astro";
+import StuckWord from "../assets/images/stuck.svg";
+import fallingMan from "../assets/images/falling_man.png";
+---
+
+<section class="intro" data-intro>
+	<div class="intro__sticky">
+		<!-- Radial gradient background (fades in as hero leaves) -->
+		<div class="intro__gradient" data-gradient aria-hidden="true"></div>
+
+		<!-- Layer 1: the hero (fades out in place) -->
+		<div class="intro__hero" data-hero>
+			<Hero />
+		</div>
+
+		<!-- Layer 2: the STUCK scene -->
+		<div class="intro__stuck" data-stuck>
+			<div class="stuck__inner">
+				<p class="stuck__kicker" data-kicker>
+					You're not <strong>broken</strong>. You're just
+				</p>
+				<StuckWord class="stuck__word" data-word />
+				<p class="stuck__para" data-para>
+					People hesitate to ask for help because asking can feel like
+					admitting something is wrong with them. But most of the time, people
+					aren't broken, they're <strong>stuck</strong>. They're waiting for the
+					right conversation, the right insight, the right person to hear them
+					think out loud.
+				</p>
+			</div>
+			<Image
+				src={fallingMan}
+				alt=""
+				class="stuck__boy"
+				data-boy
+				widths={[274, 548]}
+				loading="eager"
+			/>
+		</div>
+	</div>
+</section>
+
+<style>
+	.intro {
+		position: relative;
+		height: 640vh;
+	}
+	.intro__sticky {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		overflow: hidden;
+	}
+
+	.intro__gradient {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		opacity: 0;
+		background: radial-gradient(circle at 50% 42%, #1a7d4a 0%, #136139 72%);
+		will-change: opacity;
+	}
+
+	.intro__hero {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		will-change: opacity;
+	}
+
+	.intro__stuck {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		opacity: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: clamp(1.5rem, 5vw, 5rem);
+		will-change: opacity;
+	}
+	.stuck__inner {
+		position: relative;
+		width: min(1100px, 92vw);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+	.stuck__kicker {
+		font-family: var(--font-body);
+		color: #fff;
+		font-weight: 400;
+		font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+		margin: 0 0 clamp(1rem, 2vw, 1.75rem);
+		opacity: 0;
+		will-change: opacity;
+	}
+	.stuck__kicker strong {
+		font-weight: 700;
+	}
+	.stuck__word {
+		width: min(1100px, 92vw);
+		height: auto;
+		display: block;
+		opacity: 0;
+		transform: scale(0.65);
+		transform-box: fill-box;
+		transform-origin: center;
+		will-change: opacity, transform;
+	}
+	.stuck__para {
+		font-family: var(--font-body);
+		color: rgba(255, 255, 255, 0.7);
+		font-size: clamp(1rem, 1.4vw, 1.2rem);
+		line-height: 1.6;
+		max-width: 62ch;
+		margin: clamp(2.5rem, 8vh, 6rem) auto 0;
+		opacity: 0;
+		will-change: opacity;
+	}
+
+	.stuck__boy {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: clamp(140px, 16vw, 240px);
+		height: auto;
+		z-index: 4;
+		transform: translate(-50%, -60vh);
+		will-change: transform;
+		pointer-events: none;
+	}
+</style>
+
+<script>
+	const stage = document.querySelector<HTMLElement>("[data-intro]");
+	if (stage) {
+		const hero = stage.querySelector<HTMLElement>("[data-hero]");
+		const heroArt = stage.querySelector<HTMLElement>(".hero__art");
+		const gradient = stage.querySelector<HTMLElement>("[data-gradient]");
+		const stuck = stage.querySelector<HTMLElement>("[data-stuck]");
+		const kicker = stage.querySelector<HTMLElement>("[data-kicker]");
+		const word = stage.querySelector<HTMLElement>("[data-word]");
+		const boy = stage.querySelector<HTMLElement>("[data-boy]");
+		const para = stage.querySelector<HTMLElement>("[data-para]");
+
+		const clamp = (v: number, a: number, b: number) =>
+			Math.min(b, Math.max(a, v));
+		const track = (p: number, s: number, e: number) =>
+			clamp((p - s) / (e - s), 0, 1);
+
+		let ticking = false;
+		const update = () => {
+			ticking = false;
+			const total = stage.offsetHeight - window.innerHeight;
+			const scrolled = clamp(-stage.getBoundingClientRect().top, 0, total);
+			const p = total > 0 ? scrolled / total : 0;
+
+			// 1. the picture vanishes first
+			if (heroArt) heroArt.style.opacity = String(1 - track(p, 0, 0.08));
+			// 2. then the rest of the hero fades out
+			if (hero) {
+				const o = 1 - track(p, 0.08, 0.2);
+				hero.style.opacity = String(o);
+				hero.style.pointerEvents = o < 0.95 ? "none" : "auto";
+			}
+			if (gradient) gradient.style.opacity = String(track(p, 0.1, 0.22));
+			if (stuck) stuck.style.opacity = String(track(p, 0.18, 0.24));
+			// 3. kicker line appears first
+			if (kicker) kicker.style.opacity = String(track(p, 0.24, 0.34));
+			// 4. then STUCK arrives dramatically
+			if (word) {
+				const t = track(p, 0.4, 0.52);
+				word.style.opacity = String(t);
+				word.style.transform = `scale(${0.65 + t * 0.35})`;
+			}
+			// 5. the boy falls
+			if (boy) {
+				const fall = track(p, 0.52, 0.95);
+				const y = -60 + fall * 165;
+				boy.style.transform = `translate(-50%, ${y}vh)`;
+			}
+			if (para) para.style.opacity = String(track(p, 0.78, 0.9));
+		};
+
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		};
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", update);
+		update();
+	}
+</script>

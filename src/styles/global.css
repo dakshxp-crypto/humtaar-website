@@ -1,0 +1,71 @@
+/* ---------- Fonts ---------- */
+@font-face {
+	font-family: "MADE Gentle";
+	src: url("/fonts/MADEGentle.otf") format("opentype");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+	--color-bg: #fdf6d5;
+	--color-ink: #000000; /* heading black */
+	--color-green: #0d744b; /* brand green */
+	--color-body: rgba(0, 0, 0, 0.5); /* body text: black 50% */
+
+	--font-heading: "MADE Gentle", Georgia, serif;
+	--font-body: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--color-bg);
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	color: var(--color-ink);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+/* ---------- Button ---------- */
+.btn {
+	display: inline-block;
+	background: linear-gradient(90deg, #0f673b 0%, #137544 100%);
+	color: #fff;
+	font-family: var(--font-body);
+	font-weight: 600;
+	font-size: 1.125rem;
+	text-decoration: none;
+	padding: 1.1rem 4rem;
+	border-radius: 999px;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover {
+	filter: brightness(1.08);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(13, 116, 75, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn {
+		transition: none;
+	}
+	.btn:hover {
+		transform: none;
+	}
+}
